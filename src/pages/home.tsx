@@ -111,42 +111,57 @@ const projects = [
 
 const packages = [
   {
-    name: "Basic",
-    price: "$500",
+    name: "Standard Package (M5)",
+    price: "20,000 EGP",
     features: [
-      "Simple Mobile App or Website",
-      "Basic UI/UX Design",
+      "7 UML Diagrams (Use Case, Class, ER, Activity, Sequence, State, Deployment)",
+      "12-14 Screens Mobile App",
+      "Firebase Authentication + Firestore Database",
+      "Complete CRUD Operations",
+      "Full UI/UX Design (Figma prototype, 5-6 screens)",
+      "70-80 Pages Documentation Book",
+      "12 Slides Professional Presentation",
+      "Training Sessions (15 min video)",
       "3 Revisions",
-      "Basic Documentation",
-      "1 Month Support",
+      "Support until defense",
     ],
     gradient: "from-blue-500 to-cyan-500",
   },
   {
-    name: "Standard",
-    price: "$1,200",
+    name: "Premium Package (M7)",
+    price: "30,000 EGP",
     features: [
-      "Full Mobile App + Backend",
-      "Professional UI/UX Design",
-      "System Analysis Document",
-      "Complete Documentation",
-      "Support Until Presentation",
-      "Unlimited Revisions",
+      "Professional System Analysis (10-12 UML diagrams)",
+      "20-22 Screens Mobile App",
+      "Firebase Authentication + Realtime Database",
+      "Node.js Backend + RESTful APIs",
+      "Advanced integrations (Maps, Payment Gateway)",
+      "Complete UI/UX Package (7-8 screens, full design system)",
+      "120 Pages Documentation",
+      "18-20 Slides Presentation",
+      "Training Sessions (4 sessions, 60-90 min each)",
+      "Mock Defense Session",
+      "5 Revisions",
+      "Full Support",
     ],
     gradient: "from-purple-500 to-pink-500",
     popular: true,
   },
   {
-    name: "Pro",
-    price: "$2,500",
+    name: "Professional Package (M8)",
+    price: "45,000 EGP",
     features: [
-      "Full-Stack Application",
-      "Premium UI/UX Design",
-      "Complete System Analysis",
-      "Full Technical Documentation",
-      "Deployment & Hosting",
-      "3 Months Support",
-      "Presentation Assistance",
+      "Enterprise-level System Analysis (15-12 diagrams)",
+      "20+ Screens with Clean Architecture/MVVM",
+      "Multi-factor Authentication",
+      "Robust Node.js Backend + Admin Dashboard",
+      "Advanced Push Notifications",
+      "Professional UI/UX with high-fidelity prototype",
+      "110-130 Pages Professional Documentation",
+      "15-20 Slides Corporate Presentation",
+      "Professional Training + Mock Defense",
+      "4 Major Revisions",
+      "Extended Support",
     ],
     gradient: "from-pink-500 to-rose-500",
   },
@@ -508,7 +523,7 @@ export default function Home() {
             </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          <div className="grid md:grid-cols-3 gap-8 max-w-7xl mx-auto">
             {packages.map((pkg, index) => (
               <motion.div
                 key={pkg.name}
@@ -520,29 +535,45 @@ export default function Home() {
               >
                 {pkg.popular && (
                   <div className="absolute -top-4 left-1/2 -translate-x-1/2 z-10">
-                    <span className="bg-gradient-to-r from-purple-500 to-pink-500 text-white text-sm font-bold px-4 py-1 rounded-full shadow-lg">
+                    <span className="bg-gradient-to-r from-purple-500 to-pink-500 text-white text-sm font-bold px-4 py-2 rounded-full shadow-lg flex items-center gap-2">
+                      <Star className="w-4 h-4 fill-white" />
                       Most Popular
                     </span>
                   </div>
                 )}
-                <Card className={`p-8 h-full ${pkg.popular ? "border-2 border-purple-500 shadow-2xl scale-105" : ""}`}>
-                  <div className="text-center mb-6">
-                    <h3 className="text-2xl font-bold mb-2">{pkg.name}</h3>
-                    <div className={`bg-gradient-to-br ${pkg.gradient} text-transparent bg-clip-text`}>
-                      <span className="text-5xl font-bold">{pkg.price}</span>
+                <Card className={`relative p-0 h-full overflow-hidden hover-lift ${
+                  pkg.popular 
+                    ? "border-2 border-purple-500 shadow-2xl md:scale-105" 
+                    : "border-border"
+                }`}>
+                  <div className={`absolute inset-0 bg-gradient-to-br ${pkg.gradient} opacity-5`}></div>
+                  
+                  <div className="relative p-8">
+                    <div className="text-center mb-8">
+                      <h3 className="text-xl font-bold mb-4">{pkg.name}</h3>
+                      <div className={`bg-gradient-to-br ${pkg.gradient} text-transparent bg-clip-text mb-2`}>
+                        <span className="text-4xl md:text-5xl font-bold">{pkg.price}</span>
+                      </div>
+                      <p className="text-xs text-muted-foreground">Complete graduation package</p>
                     </div>
+                    
+                    <div className={`h-1 w-full bg-gradient-to-r ${pkg.gradient} opacity-20 mb-6 rounded-full`}></div>
+                    
+                    <ul className="space-y-3 mb-8">
+                      {pkg.features.map((feature, i) => (
+                        <li key={i} className="flex items-start gap-3">
+                          <CheckCircle2 className={`w-5 h-5 flex-shrink-0 mt-0.5 bg-gradient-to-br ${pkg.gradient} text-white rounded-full p-0.5`} />
+                          <span className="text-sm leading-relaxed">{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    
+                    <Button 
+                      className={`w-full bg-gradient-to-r ${pkg.gradient} text-white hover:opacity-90 hover:scale-105 transition-all shadow-lg h-12 text-base font-semibold`}
+                    >
+                      Get Started
+                    </Button>
                   </div>
-                  <ul className="space-y-4 mb-8">
-                    {pkg.features.map((feature, i) => (
-                      <li key={i} className="flex items-start gap-3">
-                        <CheckCircle2 className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
-                        <span className="text-sm">{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <Button className={`w-full bg-gradient-to-r ${pkg.gradient} text-white hover:opacity-90`}>
-                    Choose {pkg.name}
-                  </Button>
                 </Card>
               </motion.div>
             ))}
