@@ -13,6 +13,9 @@ export interface SiteConfig {
     email: string;
     company: string;
     address: string;
+    whatsapp?: string;
+    linkedin?: string;
+    github?: string;
   };
 
   legal: {

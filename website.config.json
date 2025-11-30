@@ -1,14 +1,17 @@
 {
   "site": {
-    "name": "Minimal Starter",
-    "tagline": "Your Creative Canvas",
-    "description": "A clean, minimal starter template providing the perfect foundation for your next project. Built with modern tools and ready for your creativity.",
-    "ogImage": "/og-image.png",
+    "name": "Sohaila Hesham",
+    "tagline": "Freelance Developer & Designer",
+    "description": "I build mobile apps, websites, UI/UX designs, and full graduation projects for students and clients. Specializing in Flutter, React, and modern web technologies.",
+    "ogImage": "/images/profile.png",
     "twitterHandle": "",
     "contact": {
-      "email": "contact@example.com",
-      "company": "Your Company",
-      "address": ""
+      "email": "sohaila@example.com",
+      "company": "Sohaila Hesham",
+      "address": "",
+      "whatsapp": "+20123456789",
+      "linkedin": "https://linkedin.com/in/sohaila-hesham",
+      "github": "https://github.com/sohaila-hesham"
     },
     "legal": {
       "privacyPolicy": "/privacy",

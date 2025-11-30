@@ -146,7 +146,52 @@
   }
 }
 
-/* Utility classes */
+@layer utilities {
+  .gradient-purple-blue {
+    background: linear-gradient(135deg, #643EE4 0%, #9A5CF5 50%, #4D7CFE 100%);
+  }
+
+  .gradient-purple {
+    background: linear-gradient(135deg, #643EE4 0%, #9A5CF5 100%);
+  }
+
+  .gradient-soft-pink {
+    background: linear-gradient(135deg, #f8f0ff 0%, #fff5f8 100%);
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .neon-glow {
+    box-shadow: 0 0 20px rgba(154, 92, 245, 0.4), 0 0 40px rgba(100, 62, 228, 0.2);
+  }
+
+  .neon-border {
+    border: 2px solid transparent;
+    background: linear-gradient(var(--background), var(--background)) padding-box,
+                linear-gradient(135deg, #643EE4, #9A5CF5, #4D7CFE) border-box;
+  }
+
+  .hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 40px rgba(154, 92, 245, 0.3);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, #643EE4 0%, #9A5CF5 50%, #4D7CFE 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
 .scrollbar-hide {
   -ms-overflow-style: none;
   scrollbar-width: none;
