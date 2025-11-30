@@ -111,59 +111,85 @@ const projects = [
 
 const packages = [
   {
-    name: "Standard Package (M5)",
-    price: "20,000 EGP",
+    name: "Basic Package",
+    subtitle: "Perfect for Simple Projects",
+    category: "Category D",
     features: [
-      "7 UML Diagrams (Use Case, Class, ER, Activity, Sequence, State, Deployment)",
-      "12-14 Screens Mobile App",
-      "Firebase Authentication + Firestore Database",
-      "Complete CRUD Operations",
-      "Full UI/UX Design (Figma prototype, 5-6 screens)",
-      "70-80 Pages Documentation Book",
-      "12 Slides Professional Presentation",
-      "Training Sessions (15 min video)",
-      "3 Revisions",
-      "Support until defense",
+      "7 UML Diagrams (Use Case, Class, ER, Activity)",
+      "5-7 Screens Mobile App",
+      "Firebase Authentication (Email & Password)",
+      "Basic Firestore Database",
+      "Simple CRUD Operations",
+      "Basic UI/UX Design (3-4 screens, simple interface)",
+      "15-20 Pages Documentation",
+      "Basic Word Document",
+      "1 Revision",
+      "5 Days Doctor Review Period",
     ],
     gradient: "from-blue-500 to-cyan-500",
   },
   {
-    name: "Premium Package (M7)",
-    price: "30,000 EGP",
+    name: "Standard Package",
+    subtitle: "Great for University Projects",
+    category: "Category C",
     features: [
-      "Professional System Analysis (10-12 UML diagrams)",
-      "20-22 Screens Mobile App",
-      "Firebase Authentication + Realtime Database",
-      "Node.js Backend + RESTful APIs",
-      "Advanced integrations (Maps, Payment Gateway)",
-      "Complete UI/UX Package (7-8 screens, full design system)",
-      "120 Pages Documentation",
-      "18-20 Slides Presentation",
-      "Training Sessions (4 sessions, 60-90 min each)",
-      "Mock Defense Session",
-      "5 Revisions",
-      "Full Support",
+      "7-10 UML Diagrams (Complete set with Sequence, State, Deployment)",
+      "12-18 Screens Mobile App",
+      "Firebase Authentication + Google/Phone Login",
+      "Organized Firestore Database",
+      "Advanced CRUD + Search & Filter",
+      "Professional UI/UX Design (5-7 screens, Figma prototype)",
+      "70-120 Pages Professional Documentation",
+      "12-20 Slides PowerPoint Presentation",
+      "Training Video (10-15 minutes)",
+      "3-5 Revisions",
+      "Support Until Defense",
     ],
     gradient: "from-purple-500 to-pink-500",
     popular: true,
   },
   {
-    name: "Professional Package (M8)",
-    price: "45,000 EGP",
+    name: "Professional Package",
+    subtitle: "Enterprise-Level Quality",
+    category: "Category B",
     features: [
-      "Enterprise-level System Analysis (15-12 diagrams)",
-      "20+ Screens with Clean Architecture/MVVM",
+      "10-15 UML Diagrams (Industry Standard with all diagram types)",
+      "20+ Screens Mobile App",
       "Multi-factor Authentication",
-      "Robust Node.js Backend + Admin Dashboard",
-      "Advanced Push Notifications",
-      "Professional UI/UX with high-fidelity prototype",
-      "110-130 Pages Professional Documentation",
-      "15-20 Slides Corporate Presentation",
-      "Professional Training + Mock Defense",
-      "4 Major Revisions",
-      "Extended Support",
+      "Firebase + Cloud SQL Database",
+      "Node.js Backend + RESTful APIs",
+      "Admin Dashboard Panel",
+      "Advanced Integrations (Maps, Payments, Notifications)",
+      "Premium UI/UX Design (Complete Design System, High-Fidelity Prototype)",
+      "110-130 Pages Academic Documentation",
+      "15-20 Slides Professional Presentation",
+      "Training Sessions + Mock Defense",
+      "4-5 Major Revisions",
+      "Extended Support + Video Tutorials",
     ],
     gradient: "from-pink-500 to-rose-500",
+  },
+  {
+    name: "Elite Package",
+    subtitle: "Research-Grade Excellence",
+    category: "Category A",
+    features: [
+      "15+ Advanced UML Diagrams (Enterprise Architecture)",
+      "25+ Screens with Clean Architecture/MVVM",
+      "Enterprise Security + Encryption",
+      "Microservices Architecture + Advanced Backend",
+      "Real-time Features + Cloud Functions",
+      "Full Admin Dashboard + Analytics",
+      "AI/ML Integration (Optional)",
+      "Complete Brand Identity + Design System",
+      "150-250 Pages Research-Level Documentation",
+      "20-30 Slides World-Class Presentation",
+      "Comprehensive Training Program",
+      "Mock Defense Sessions",
+      "Unlimited Revisions During Development",
+      "Post-Delivery Support (1 Month)",
+    ],
+    gradient: "from-orange-500 to-amber-500",
   },
 ];
 
@@ -523,7 +549,7 @@ export default function Home() {
             </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-3 gap-8 max-w-7xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-8 max-w-7xl mx-auto mb-12">
             {packages.map((pkg, index) => (
               <motion.div
                 key={pkg.name}
@@ -535,41 +561,45 @@ export default function Home() {
               >
                 {pkg.popular && (
                   <div className="absolute -top-4 left-1/2 -translate-x-1/2 z-10">
-                    <span className="bg-gradient-to-r from-purple-500 to-pink-500 text-white text-sm font-bold px-4 py-2 rounded-full shadow-lg flex items-center gap-2">
+                    <span className="bg-gradient-to-r from-purple-500 to-pink-500 text-white text-sm font-bold px-6 py-2.5 rounded-full shadow-xl flex items-center gap-2 border-2 border-white/20">
                       <Star className="w-4 h-4 fill-white" />
                       Most Popular
                     </span>
                   </div>
                 )}
-                <Card className={`relative p-0 h-full overflow-hidden hover-lift ${
+                <Card className={`relative p-0 h-full overflow-hidden hover-lift transition-all duration-300 ${
                   pkg.popular 
-                    ? "border-2 border-purple-500 shadow-2xl md:scale-105" 
-                    : "border-border"
+                    ? "border-2 border-purple-500 shadow-2xl shadow-purple-500/20 md:scale-[1.02]" 
+                    : "border-border hover:border-muted-foreground/20"
                 }`}>
                   <div className={`absolute inset-0 bg-gradient-to-br ${pkg.gradient} opacity-5`}></div>
                   
                   <div className="relative p-8">
-                    <div className="text-center mb-8">
-                      <h3 className="text-xl font-bold mb-4">{pkg.name}</h3>
-                      <div className={`bg-gradient-to-br ${pkg.gradient} text-transparent bg-clip-text mb-2`}>
-                        <span className="text-4xl md:text-5xl font-bold">{pkg.price}</span>
+                    <div className="text-center mb-6">
+                      <div className="inline-block mb-3">
+                        <span className={`text-xs font-bold px-4 py-1.5 rounded-full bg-gradient-to-r ${pkg.gradient} text-white shadow-lg`}>
+                          {pkg.category}
+                        </span>
                       </div>
-                      <p className="text-xs text-muted-foreground">Complete graduation package</p>
+                      <h3 className={`text-2xl font-bold mb-2 bg-gradient-to-br ${pkg.gradient} bg-clip-text text-transparent`}>{pkg.name}</h3>
+                      <p className="text-sm text-muted-foreground font-medium">{pkg.subtitle}</p>
                     </div>
                     
-                    <div className={`h-1 w-full bg-gradient-to-r ${pkg.gradient} opacity-20 mb-6 rounded-full`}></div>
+                    <div className={`h-1 w-full bg-gradient-to-r ${pkg.gradient} opacity-30 mb-6 rounded-full shadow-sm`}></div>
                     
-                    <ul className="space-y-3 mb-8">
+                    <ul className="space-y-3.5 mb-8">
                       {pkg.features.map((feature, i) => (
-                        <li key={i} className="flex items-start gap-3">
-                          <CheckCircle2 className={`w-5 h-5 flex-shrink-0 mt-0.5 bg-gradient-to-br ${pkg.gradient} text-white rounded-full p-0.5`} />
-                          <span className="text-sm leading-relaxed">{feature}</span>
+                        <li key={i} className="flex items-start gap-3 group">
+                          <div className={`bg-gradient-to-br ${pkg.gradient} rounded-full p-1 flex-shrink-0 mt-0.5 shadow-md group-hover:scale-110 transition-transform`}>
+                            <CheckCircle2 className="w-4 h-4 text-white" />
+                          </div>
+                          <span className="text-sm leading-relaxed text-foreground/90">{feature}</span>
                         </li>
                       ))}
                     </ul>
                     
                     <Button 
-                      className={`w-full bg-gradient-to-r ${pkg.gradient} text-white hover:opacity-90 hover:scale-105 transition-all shadow-lg h-12 text-base font-semibold`}
+                      className={`w-full bg-gradient-to-r ${pkg.gradient} text-white hover:opacity-90 hover:scale-105 transition-all shadow-lg hover:shadow-xl h-12 text-base font-semibold`}
                     >
                       Get Started
                     </Button>
@@ -578,6 +608,21 @@ export default function Home() {
               </motion.div>
             ))}
           </div>
+          
+          <motion.div
+            initial={{ y: 20, opacity: 0 }}
+            whileInView={{ y: 0, opacity: 1 }}
+            transition={{ delay: 0.4 }}
+            viewport={{ once: true }}
+            className="text-center max-w-2xl mx-auto"
+          >
+            <div className="bg-gradient-to-r from-purple-500/10 to-blue-500/10 rounded-2xl p-6 border border-purple-500/20 backdrop-blur-sm">
+              <p className="text-base text-foreground font-medium flex items-center justify-center gap-2">
+                <span className="text-2xl">💡</span>
+                <span>Pricing varies based on project complexity and requirements. Contact me for a customized quote!</span>
+              </p>
+            </div>
+          </motion.div>
         </div>
       </section>
 
