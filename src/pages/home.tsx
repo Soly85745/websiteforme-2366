@@ -18,6 +18,7 @@ import {
   Github,
   Linkedin,
   Star,
+  Phone,
 } from "lucide-react";
 import { useState } from "react";
 
@@ -617,9 +618,9 @@ export default function Home() {
             className="text-center max-w-2xl mx-auto"
           >
             <div className="bg-gradient-to-r from-purple-500/10 to-blue-500/10 rounded-2xl p-6 border border-purple-500/20 backdrop-blur-sm">
-              <p className="text-base text-foreground font-medium flex items-center justify-center gap-2">
+              <p className="text-base text-foreground font-semibold flex items-center justify-center gap-2">
                 <span className="text-2xl">💡</span>
-                <span>Pricing varies based on project complexity and requirements. Contact me for a customized quote!</span>
+                <span className="text-gray-900 dark:text-white">Pricing varies based on project complexity and requirements. Contact me for a customized quote!</span>
               </p>
             </div>
           </motion.div>
@@ -659,14 +660,31 @@ export default function Home() {
             whileInView={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.5 }}
             viewport={{ once: true }}
-            className="text-center mb-16"
+            className="text-center mb-8"
           >
             <h2 className="text-4xl md:text-5xl font-bold mb-4">
               Client <span className="text-gradient">Testimonials</span>
             </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-2">
+              Authentic Student Reviews
+            </p>
+            <p className="text-sm text-muted-foreground max-w-2xl mx-auto">
               What students and clients say about working with me
             </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ y: 20, opacity: 0 }}
+            whileInView={{ y: 0, opacity: 1 }}
+            transition={{ delay: 0.2 }}
+            viewport={{ once: true }}
+            className="max-w-4xl mx-auto mb-12"
+          >
+            <div className="bg-blue-50 dark:bg-blue-950/30 rounded-2xl p-6 border border-blue-200 dark:border-blue-800">
+              <p className="text-sm text-center text-foreground/90 leading-relaxed">
+                All testimonials are from real students who have used my services. I invite former clients to share their honest experiences and feedback.
+              </p>
+            </div>
           </motion.div>
 
           <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
@@ -774,53 +792,75 @@ export default function Home() {
                 viewport={{ once: true }}
                 className="space-y-6"
               >
-                <Card className="p-6 hover-lift cursor-pointer group">
-                  <div className="flex items-center gap-4">
-                    <div className="bg-gradient-to-br from-green-500 to-emerald-500 w-14 h-14 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
-                      <MessageCircle className="w-7 h-7 text-white" />
+                <a href="tel:+201010725105" className="block">
+                  <Card className="p-6 hover-lift cursor-pointer group">
+                    <div className="flex items-center gap-4">
+                      <div className="bg-gradient-to-br from-purple-500 to-pink-500 w-14 h-14 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <Phone className="w-7 h-7 text-white" />
+                      </div>
+                      <div>
+                        <h4 className="font-semibold mb-1">Phone</h4>
+                        <p className="text-sm text-muted-foreground">01010725105</p>
+                      </div>
                     </div>
-                    <div>
-                      <h4 className="font-semibold mb-1">WhatsApp</h4>
-                      <p className="text-sm text-muted-foreground">+20 123 456 789</p>
-                    </div>
-                  </div>
-                </Card>
+                  </Card>
+                </a>
 
-                <Card className="p-6 hover-lift cursor-pointer group">
-                  <div className="flex items-center gap-4">
-                    <div className="bg-gradient-to-br from-blue-500 to-cyan-500 w-14 h-14 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
-                      <Mail className="w-7 h-7 text-white" />
+                <a href="https://wa.me/201010725105" target="_blank" rel="noopener noreferrer" className="block">
+                  <Card className="p-6 hover-lift cursor-pointer group">
+                    <div className="flex items-center gap-4">
+                      <div className="bg-gradient-to-br from-green-500 to-emerald-500 w-14 h-14 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <MessageCircle className="w-7 h-7 text-white" />
+                      </div>
+                      <div>
+                        <h4 className="font-semibold mb-1">WhatsApp</h4>
+                        <p className="text-sm text-muted-foreground">01010725105</p>
+                      </div>
                     </div>
-                    <div>
-                      <h4 className="font-semibold mb-1">Email</h4>
-                      <p className="text-sm text-muted-foreground">sohaila@example.com</p>
-                    </div>
-                  </div>
-                </Card>
+                  </Card>
+                </a>
 
-                <Card className="p-6 hover-lift cursor-pointer group">
-                  <div className="flex items-center gap-4">
-                    <div className="bg-gradient-to-br from-blue-600 to-blue-700 w-14 h-14 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
-                      <Linkedin className="w-7 h-7 text-white" />
+                <a href="mailto:sohailahesham301@gmail.com" className="block">
+                  <Card className="p-6 hover-lift cursor-pointer group">
+                    <div className="flex items-center gap-4">
+                      <div className="bg-gradient-to-br from-blue-500 to-cyan-500 w-14 h-14 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <Mail className="w-7 h-7 text-white" />
+                      </div>
+                      <div>
+                        <h4 className="font-semibold mb-1">Email</h4>
+                        <p className="text-sm text-muted-foreground">sohailahesham301@gmail.com</p>
+                      </div>
                     </div>
-                    <div>
-                      <h4 className="font-semibold mb-1">LinkedIn</h4>
-                      <p className="text-sm text-muted-foreground">linkedin.com/in/sohaila-hesham</p>
-                    </div>
-                  </div>
-                </Card>
+                  </Card>
+                </a>
 
-                <Card className="p-6 hover-lift cursor-pointer group">
-                  <div className="flex items-center gap-4">
-                    <div className="bg-gradient-to-br from-gray-800 to-gray-900 w-14 h-14 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
-                      <Github className="w-7 h-7 text-white" />
+                <a href="https://www.linkedin.com/in/sohaila-hesham-985211372/" target="_blank" rel="noopener noreferrer" className="block">
+                  <Card className="p-6 hover-lift cursor-pointer group">
+                    <div className="flex items-center gap-4">
+                      <div className="bg-gradient-to-br from-blue-600 to-blue-700 w-14 h-14 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <Linkedin className="w-7 h-7 text-white" />
+                      </div>
+                      <div>
+                        <h4 className="font-semibold mb-1">LinkedIn</h4>
+                        <p className="text-sm text-muted-foreground">sohaila-hesham-985211372</p>
+                      </div>
                     </div>
-                    <div>
-                      <h4 className="font-semibold mb-1">GitHub</h4>
-                      <p className="text-sm text-muted-foreground">github.com/sohaila-hesham</p>
+                  </Card>
+                </a>
+
+                <a href="https://github.com/Soly85745" target="_blank" rel="noopener noreferrer" className="block">
+                  <Card className="p-6 hover-lift cursor-pointer group">
+                    <div className="flex items-center gap-4">
+                      <div className="bg-gradient-to-br from-gray-800 to-gray-900 w-14 h-14 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <Github className="w-7 h-7 text-white" />
+                      </div>
+                      <div>
+                        <h4 className="font-semibold mb-1">GitHub</h4>
+                        <p className="text-sm text-muted-foreground">Soly85745</p>
+                      </div>
                     </div>
-                  </div>
-                </Card>
+                  </Card>
+                </a>
               </motion.div>
             </div>
           </div>
@@ -838,18 +878,26 @@ export default function Home() {
               Freelance Developer & Designer
             </p>
             <div className="flex gap-4 justify-center mb-6">
-              <Button variant="ghost" size="icon" className="rounded-full">
-                <MessageCircle className="w-5 h-5" />
-              </Button>
-              <Button variant="ghost" size="icon" className="rounded-full">
-                <Mail className="w-5 h-5" />
-              </Button>
-              <Button variant="ghost" size="icon" className="rounded-full">
-                <Linkedin className="w-5 h-5" />
-              </Button>
-              <Button variant="ghost" size="icon" className="rounded-full">
-                <Github className="w-5 h-5" />
-              </Button>
+              <a href="https://wa.me/201010725105" target="_blank" rel="noopener noreferrer">
+                <Button variant="ghost" size="icon" className="rounded-full">
+                  <MessageCircle className="w-5 h-5" />
+                </Button>
+              </a>
+              <a href="mailto:sohailahesham301@gmail.com">
+                <Button variant="ghost" size="icon" className="rounded-full">
+                  <Mail className="w-5 h-5" />
+                </Button>
+              </a>
+              <a href="https://www.linkedin.com/in/sohaila-hesham-985211372/" target="_blank" rel="noopener noreferrer">
+                <Button variant="ghost" size="icon" className="rounded-full">
+                  <Linkedin className="w-5 h-5" />
+                </Button>
+              </a>
+              <a href="https://github.com/Soly85745" target="_blank" rel="noopener noreferrer">
+                <Button variant="ghost" size="icon" className="rounded-full">
+                  <Github className="w-5 h-5" />
+                </Button>
+              </a>
             </div>
             <p className="text-sm text-muted-foreground">
               © 2025 — Sohaila Hesham. All rights reserved.
